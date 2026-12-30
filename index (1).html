@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8B5CF6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Life Companion AI</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --lavender: #7C3AED;
+      --lavender-mid: #8B5CF6;
+      --lavender-soft: #F5F3FF;
+      --lavender-border: #DDD6FE;
+      --teal: #0D9488;
+      --teal-mid: #14B8A6;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --text: #0F172A;
+      --text-soft: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(124, 58, 237, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F1F5F9;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Mobile-first App Shell */
+    .app-shell {
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--lavender-mid), var(--teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.24);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .header-title-wrap {
+      min-width: 0;
+    }
+    .header-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      border: 1px solid var(--lavender-border);
+      background: var(--lavender-soft);
+      color: var(--lavender);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-pill:active { transform: scale(0.95); }
+
+    .sos-header-pill {
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    /* Main Scroll Area */
+    .main-content {
+      flex: 1;
+      padding: 16px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom));
+    }
+
+    /* Cards & Utilities */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-lavender {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-border);
+    }
+
+    .card-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .card-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 42%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      top: -50px;
+      right: -40px;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-greeting {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 13px;
+      opacity: 0.92;
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .hero-stat-val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .hero-stat-lbl {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .section-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lavender);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: inherit;
+    }
+
+    /* Quick Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .module-tile {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .module-tile:active { transform: scale(0.97); }
+    .module-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .tile-lav .module-icon { background: var(--lavender-soft); color: var(--lavender); }
+    .tile-teal .module-icon { background: var(--teal-soft); color: var(--teal); }
+    .tile-rose .module-icon { background: var(--rose-soft); color: var(--rose); }
+    .tile-amber .module-icon { background: var(--amber-soft); color: var(--amber); }
+
+    .module-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .module-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Disclaimer & Notice Banners */
+    .notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .notice-info {
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      color: #4C1D95;
+    }
+    .notice-warn {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #9F1239;
+    }
+    .notice-teal {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: #115E59;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lavender-mid), var(--lavender));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+    }
+    .btn-soft {
+      background: var(--lavender-soft);
+      color: var(--lavender);
+      border: 1px solid var(--lavender-border);
+    }
+    .btn-soft-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #F43F5E, #E11D48);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.30);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .btn-full { width: 100%; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--lavender-mid);
+      background: #FFFFFF;
+    }
+
+    .row { display: flex; gap: 10px; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-mid);
+      color: var(--lavender);
+    }
+    .chip.active-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .chip.active-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* AI Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 4px 2px 10px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      color: var(--text);
+      border-bottom-left-radius: 6px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal));
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Mood Grid */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .mood-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 15px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .mood-btn.selected {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.14);
+    }
+    .mood-emoji { font-size: 22px; display: block; margin-bottom: 4px; }
+    .mood-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-soft); }
+
+    /* Breathing Circle */
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 0 6px;
+    }
+    .breath-orb {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--teal-soft) 0%, var(--lavender-soft) 100%);
+      border: 3px solid var(--teal-mid);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--teal);
+      transition: transform 3.8s ease-in-out, border-color 1s ease;
+      margin-bottom: 14px;
+    }
+    .breath-orb.inhale {
+      transform: scale(1.22);
+      border-color: var(--lavender-mid);
+      color: var(--lavender);
+    }
+    .breath-orb.hold {
+      transform: scale(1.22);
+      border-color: var(--teal);
+    }
+    .breath-orb.exhale {
+      transform: scale(0.95);
+      border-color: var(--teal-mid);
+    }
+
+    /* Tasks & Water */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .task-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--lavender-mid);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .task-check.done {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .task-body { flex: 1; min-width: 0; }
+    .task-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .task-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .task-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+    }
+
+    .water-cups {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .water-cup {
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--teal-border);
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .water-cup.filled {
+      background: linear-gradient(180deg, #5EEAD4, #0D9488);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lavender-mid), var(--teal-mid));
+      transition: width 0.3s ease;
+    }
+
+    /* Period Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+    .cal-day.today {
+      border-color: var(--lavender-mid);
+      box-shadow: inset 0 0 0 1px var(--lavender-mid);
+    }
+    .cal-day.period {
+      background: #FFE4E6;
+      color: #BE123C;
+      border-color: #FDA4AF;
+    }
+    .cal-day.predicted {
+      background: var(--lavender-soft);
+      color: var(--lavender);
+      border: 1px dashed var(--lavender-mid);
+    }
+    .cal-day.fertile {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 12px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 4px; display: inline-block; }
+
+    /* SOS Demo Button */
+    .sos-circle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .sos-big-btn {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 8px solid #FFE4E6;
+      background: linear-gradient(145deg, #FB7185, #E11D48);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+    .sos-big-btn:active { transform: scale(0.95); }
+    .sos-big-sub { font-size: 11px; font-weight: 700; opacity: 0.92; letter-spacing: 0; }
+
+    /* Pomodoro Timer */
+    .timer-ring-wrap {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      margin: 10px auto 14px;
+      display: grid;
+      place-items: center;
+    }
+    .timer-ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .timer-display {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .timer-mode-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+      text-align: center;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.16);
+    }
+    .switch input:checked + .slider { background: var(--teal); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+    }
+    .nav-item {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 14px;
+      font-family: inherit;
+      padding: 4px 2px;
+    }
+    .nav-item.active {
+      color: var(--lavender);
+    }
+    .nav-item.active .nav-icon-pill {
+      background: var(--lavender-soft);
+      color: var(--lavender);
+    }
+    .nav-icon-pill {
+      width: 42px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+
+    /* Bottom Sheet Modal & SOS Overlay */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: 0 auto 14px;
+    }
+
+    .modal-center {
+      align-items: center;
+      padding: 20px;
+    }
+    .sos-modal {
+      width: 100%;
+      max-width: 390px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      border: 2px solid var(--rose);
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.28);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(74px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header" id="app-header"></header>
+
+    <!-- Active Screen Content -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <!-- "More Features" Slide-up Sheet -->
+  <div class="backdrop" id="more-backdrop" onclick="closeMoreSheet(event)">
+    <div class="sheet" id="more-sheet" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Demo SOS Active Modal -->
+  <div class="backdrop modal-center" id="sos-backdrop">
+    <div class="sos-modal" id="sos-modal"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH & BENGALI / বাংলা)
+    // =========================================================
+    const T = {
+      en: {
+        appName: "Life Companion AI",
+        protoTag: "Prototype v1 • Sample Data",
+        helloMorning: "Good Morning",
+        helloAfternoon: "Good Afternoon",
+        helloEvening: "Good Evening",
+        heroSub: "Your AI companion for wellness, daily focus, safety & life balance.",
+        tasksLabel: "Tasks",
+        waterLabel: "Water",
+        moodLabel: "Mood",
+        allModules: "All Modules",
+        openMore: "View Menu",
+        dailyTipTitle: "Today's Wellness Tip",
+        dailyTipText: "Drink a glass of water before checking messages, and take 3 slow breaths between tasks.",
+        quickWaterBtn: "+1 Glass Water",
+
+        // Screen Titles
+        navHome: "Home",
+        navHealth: "AI Care",
+        navWellness: "Wellness",
+        navPlanner: "Planner",
+        navMore: "More",
+        screenHome: "Home Dashboard",
+        screenHealth: "AI Health Assistant",
+        screenWellness: "Mental Wellness & Mood",
+        screenPlanner: "Personal Daily Planner",
+        screenWomens: "Women's Health & Cycle",
+        screenSos: "Emergency SOS & Safety",
+        screenStudy: "Student Study Assistant",
+        screenSettings: "Settings & Language",
+
+        // Module Descriptions
+        descHealth: "Wellness Q&A & guidance",
+        descWellness: "Mood log & calm breathing",
+        descPlanner: "Tasks & water reminders",
+        descWomens: "Period calendar & cycle",
+        descSos: "Contacts & demo SOS",
+        descStudy: "Pomodoro & study helper",
+        descSettings: "English / বাংলা & PWA",
+
+        // AI Health
+        healthDisclaimer: "Prototype Only: Informational wellness guidance only. Not medical advice. Do not enter real personal medical records.",
+        askPlaceholder: "Ask about sleep, hydration, stress, diet...",
+        send: "Send",
+        clearChat: "Clear",
+        quickPrompts: ["Better sleep tips", "Headache relief", "Healthy energy", "Stress relief"],
+
+        // Mental Wellness
+        howFeeling: "How are you feeling today?",
+        moodNotePh: "Add a short reflection (optional)...",
+        saveMood: "Log Mood",
+        moodHistory: "Recent Mood Log (Sample + Yours)",
+        breathingTitle: "1-Minute Calm Breathing",
+        breathingSub: "Follow the gentle 4-4-4 rhythm to relax your mind.",
+        startBreath: "Start Breathing",
+        stopBreath: "Stop",
+        breathReady: "Ready",
+        breathInhale: "Inhale (4s)",
+        breathHold: "Hold (4s)",
+        breathExhale: "Exhale (4s)",
+        moods: {
+          great: "Great",
+          calm: "Calm",
+          tired: "Tired",
+          anxious: "Anxious",
+          sad: "Low"
+        },
+
+        // Daily Planner
+        addTaskPh: "Add a new task...",
+        catHealth: "Health",
+        catStudy: "Study",
+        catPersonal: "Personal",
+        addTaskBtn: "Add Task",
+        todayTasks: "Today's Tasks",
+        waterTrackerTitle: "Water Intake & Reminders",
+        waterGoalLbl: "Daily Goal (glasses)",
+        reminderEvery: "Reminder Interval",
+        enableReminders: "Water Reminders",
+        testReminder: "Test Reminder",
+        min30: "Every 30 min",
+        hr1: "Every 1 hour",
+        hr2: "Every 2 hours",
+
+        // Women's Health
+        womensPrivacy: "Demo & Privacy Notice: All cycle dates and symptoms stay on your device only as prototype sample data.",
+        tapDayHint: "Tap any date on the calendar to mark or unmark a period day.",
+        cycleLenLbl: "Cycle Length (days)",
+        periodLenLbl: "Period Duration (days)",
+        nextPeriodLbl: "Next Estimated Period",
+        legendPeriod: "Logged Period",
+        legendPredicted: "Predicted Period",
+        legendFertile: "Est. Fertile Window",
+        symptomsTitle: "Today's Sample Symptom Tags",
+        symptomsList: ["Mild Cramps", "Fatigue", "Light Flow", "Medium Flow", "Bloating", "Feeling Good"],
+        months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+        weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+
+        // Emergency SOS
+        sosDisclaimer: "DEMONSTRATION ONLY: Real emergency services (999 / 911 / 112) are NOT connected in this prototype.",
+        sosBtnTitle: "SOS DEMO",
+        sosBtnSub: "Tap to simulate alert",
+        sosContactsTitle: "Emergency Contacts (Sample)",
+        contactNamePh: "Contact name",
+        contactRelPh: "Relationship (e.g. Mom)",
+        contactPhonePh: "Phone number",
+        addContactBtn: "Save Contact",
+        sosPreviewTitle: "Simulated Alert Message Preview",
+        sosPreviewMsg: "DEMO ALERT: I need assistance. Sample GPS: 23.8103° N, 90.4125° E. Sent via Life Companion AI Prototype.",
+        sosModalTitle: "DEMO SOS TRIGGERED",
+        sosModalDesc: "This is a visual safety demonstration. No real calls or SMS messages were sent.",
+        sosEndBtn: "End Demo SOS",
+
+        // Study Assistant
+        studyTimerTitle: "Focus Pomodoro Timer",
+        focus25: "Focus 25m",
+        sprint15: "Sprint 15m",
+        break5: "Break 5m",
+        start: "Start",
+        pause: "Pause",
+        reset: "Reset",
+        studyGoalsTitle: "Study Topics",
+        studyGoalPh: "Add subject or chapter...",
+        aiStudyTitle: "AI Study Helper",
+        studyTopicPh: "Enter a topic (e.g. Photosynthesis)...",
+        studyGenBtn: "Get Study Plan",
+        studyChips: ["3-Step Summary", "Quiz Me (3 Qs)", "2-Hour Study Plan"],
+
+        // Settings
+        languageTitle: "Language / ভাষা",
+        languageSub: "Switch instantly between English and Bengali.",
+        profileTitle: "Display Name",
+        saveName: "Save",
+        pwaTitle: "Install on Android (PWA)",
+        pwaReady: "Tap the button below to install Life Companion AI on your home screen.",
+        pwaManual: "To install on Android Chrome: tap the ⋮ menu in Chrome and choose 'Install app' or 'Add to Home screen'.",
+        pwaInstalled: "Running as an installed app!",
+        installBtn: "Install App",
+        resetTitle: "Reset Prototype Data",
+        resetDesc: "Restore original sample tasks, mood history, and contacts.",
+        resetBtn: "Reset Sample Data",
+        aboutTitle: "About This Platform",
+        aboutDesc: "Life Companion AI v1.0 is an early mobile-first prototype combining healthcare guidance, safety tools, mental wellness, and daily productivity. No real medical data is collected."
+      },
+      bn: {
+        appName: "লাইফ কম্প্যানিয়ন এআই",
+        protoTag: "প্রোটোটাইপ v1 • নমুনা ডেটা",
+        helloMorning: "শুভ সকাল",
+        helloAfternoon: "শুভ অপরাহ্ন",
+        helloEvening: "শুভ সন্ধ্যা",
+        heroSub: "স্বাস্থ্যসেবা, মানসিক প্রশান্তি, নিরাপত্তা ও দৈনন্দিন পরিকল্পনার এআই সঙ্গী।",
+        tasksLabel: "কাজ",
+        waterLabel: "পানি",
+        moodLabel: "মন",
+        allModules: "সকল ফিচার",
+        openMore: "মেনু দেখুন",
+        dailyTipTitle: "আজকের সুস্থতার পরামর্শ",
+        dailyTipText: "সকালে ফোন দেখার আগে এক গ্লাস পানি পান করুন এবং প্রতিটি কাজের মাঝে ৩ বার ধীর শ্বাস নিন।",
+        quickWaterBtn: "+১ গ্লাস পানি",
+
+        // Screen Titles
+        navHome: "হোম",
+        navHealth: "এআই স্বাস্থ্য",
+        navWellness: "মনোস্বাস্থ্য",
+        navPlanner: "প্ল্যানার",
+        navMore: "আরও",
+        screenHome: "হোম ড্যাশবোর্ড",
+        screenHealth: "এআই স্বাস্থ্য সহায়ক",
+        screenWellness: "মানসিক স্বাস্থ্য ও মুড",
+        screenPlanner: "দৈনিক প্ল্যানার",
+        screenWomens: "নারী স্বাস্থ্য ও পিরিয়ড",
+        screenSos: "জরুরি এসওএস ও নিরাপত্তা",
+        screenStudy: "স্টুডেন্ট স্টাডি সহায়ক",
+        screenSettings: "সেটিংস ও ভাষা",
+
+        // Module Descriptions
+        descHealth: "স্বাস্থ্য প্রশ্নোত্তর ও গাইড",
+        descWellness: "মুড ট্র্যাক ও শ্বাস-ব্যায়াম",
+        descPlanner: "কাজ ও পানির রিমাইন্ডার",
+        descWomens: "পিরিয়ড ক্যালেন্ডার ও চক্র",
+        descSos: "যোগাযোগ ও ডেমো এসওএস",
+        descStudy: "পোমোডোরো ও পড়াশোনা",
+        descSettings: "বাংলা / English ও অ্যাপ ইনস্টল",
+
+        // AI Health
+        healthDisclaimer: "শুধুমাত্র প্রোটোটাইপ: এটি কেবল সাধারণ তথ্যের জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়। আসল চিকিৎসা তথ্য দেবেন না।",
+        askPlaceholder: "ঘুম, পানি, মাথাব্যথা বা খাবার সম্পর্কে লিখুন...",
+        send: "পাঠান",
+        clearChat: "মুছুন",
+        quickPrompts: ["ভালো ঘুমের টিপস", "মাথাব্যথা কমাবেন কীভাবে", "সুস্থ শক্তি", "মানসিক চাপ কমানো"],
+
+        // Mental Wellness
+        howFeeling: "আজ আপনার মন কেমন আছে?",
+        moodNotePh: "সংক্ষিপ্ত অনুভূতি লিখুন (ঐচ্ছিক)...",
+        saveMood: "মুড সেভ করুন",
+        moodHistory: "সাম্প্রতিক মুড তালিকা (নমুনা + আপনার)",
+        breathingTitle: "১ মিনিটের প্রশান্তি শ্বাস-ব্যায়াম",
+        breathingSub: "মন শান্ত রাখতে ৪-৪-৪ নিয়মে শ্বাস নিন ও ছাড়ুন।",
+        startBreath: "শুরু করুন",
+        stopBreath: "থামান",
+        breathReady: "প্রস্তুত",
+        breathInhale: "শ্বাস নিন (৪ সে.)",
+        breathHold: "ধরে রাখুন (৪ সে.)",
+        breathExhale: "ছেড়ে দিন (৪ সে.)",
+        moods: {
+          great: "দারুণ",
+          calm: "শান্ত",
+          tired: "ক্লান্ত",
+          anxious: "চিন্তিত",
+          sad: "মন খারাপ"
+        },
+
+        // Daily Planner
+        addTaskPh: "নতুন কাজ যোগ করুন...",
+        catHealth: "স্বাস্থ্য",
+        catStudy: "পড়াশোনা",
+        catPersonal: "ব্যক্তিগত",
+        addTaskBtn: "যোগ করুন",
+        todayTasks: "আজকের কাজসমূহ",
+        waterTrackerTitle: "পানি পান ও রিমাইন্ডার",
+        waterGoalLbl: "দৈনিক লক্ষ্য (গ্লাস)",
+        reminderEvery: "রিমাইন্ডার সময়",
+        enableReminders: "পানির রিমাইন্ডার",
+        testReminder: "টেস্ট রিমাইন্ডার",
+        min30: "প্রতি ৩০ মিনিটে",
+        hr1: "প্রতি ১ ঘণ্টায়",
+        hr2: "প্রতি ২ ঘণ্টায়",
+
+        // Women's Health
+        womensPrivacy: "ডেমো ও গোপনীয়তা বার্তা: সকল তারিখ ও লক্ষণ কেবল আপনার ফোনেই সংরক্ষিত থাকে।",
+        tapDayHint: "পিরিয়ডের দিন চিহ্নিত বা বাতিল করতে ক্যালেন্ডারের যেকোনো তারিখে ট্যাপ করুন।",
+        cycleLenLbl: "সাইকেল দৈর্ঘ্য (দিন)",
+        periodLenLbl: "পিরিয়ড স্থায়িত্ব (দিন)",
+        nextPeriodLbl: "পরবর্তী সম্ভাব্য পিরিয়ড",
+        legendPeriod: "চিহ্নিত পিরিয়ড",
+        legendPredicted: "সম্ভাব্য পিরিয়ড",
+        legendFertile: "সম্ভাব্য উর্বর সময়",
+        symptomsTitle: "আজকের নমুনা লক্ষণ ট্যাগ",
+        symptomsList: ["হালকা ব্যথা", "ক্লান্তি", "হালকা ফ্লো", "মাঝারি ফ্লো", "পেট ফাঁপা", "ভালো আছি"],
+        months: ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],
+        weekdays: ["রবি","সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি"],
+
+        // Emergency SOS
+        sosDisclaimer: "শুধুমাত্র প্রদর্শনের জন্য: এই প্রোটোটাইপে আসল জরুরি সেবা (৯৯৯ / ৯১১ / ১১২) যুক্ত নয়।",
+        sosBtnTitle: "এসওএস ডেমো",
+        sosBtnSub: "সতর্কতা পরীক্ষা করতে ট্যাপ করুন",
+        sosContactsTitle: "জরুরি যোগাযোগ (নমুনা)",
+        contactNamePh: "নাম লিখুন",
+        contactRelPh: "সম্পর্ক (যেমন: মা)",
+        contactPhonePh: "মোবাইল নম্বর",
+        addContactBtn: "নম্বর সেভ করুন",
+        sosPreviewTitle: "নমুনা সতর্কবার্তা প্রিভিউ",
+        sosPreviewMsg: "ডেমো সতর্কতা: আমার সাহায্য প্রয়োজন। নমুনা লোকেশন: ২৩.৮১০৩° উ, ৯০.৪১২৫° পূ। লাইফ কম্প্যানিয়ন এআই প্রোটোটাইপ থেকে পাঠানো।",
+        sosModalTitle: "ডেমো এসওএস চালু হয়েছে",
+        sosModalDesc: "এটি শুধুমাত্র একটি নিরাপত্তা প্রদর্শনী। কোনো আসল কল বা এসএমএস পাঠানো হয়নি।",
+        sosEndBtn: "ডেমো বন্ধ করুন",
+
+        // Study Assistant
+        studyTimerTitle: "ফোকাস পোমোডোরো টাইমার",
+        focus25: "ফোকাস ২৫মি",
+        sprint15: "দ্রুত ১৫মি",
+        break5: "বিরতি ৫মি",
+        start: "শুরু",
+        pause: "বিরতি",
+        reset: "রিসেট",
+        studyGoalsTitle: "পড়াশোনার বিষয়",
+        studyGoalPh: "অধ্যায় বা বিষয় লিখুন...",
+        aiStudyTitle: "এআই স্টাডি সহায়ক",
+        studyTopicPh: "যেকোনো টপিক লিখুন (যেমন: সালোকসংশ্লেষণ)...",
+        studyGenBtn: "স্টাডি গাইড তৈরি করুন",
+        studyChips: ["৩-ধাপে সারাংশ", "৩টি কুইজ প্রশ্ন", "২ ঘণ্টার স্টাডি প্ল্যান"],
+
+        // Settings
+        languageTitle: "ভাষা নির্বাচন / Language",
+        languageSub: "বাংলা এবং ইংরেজির মধ্যে সাথে সাথে পরিবর্তন করুন।",
+        profileTitle: "প্রদর্শন নাম",
+        saveName: "সেভ",
+        pwaTitle: "অ্যান্ড্রয়েড ফোনে ইনস্টল (PWA)",
+        pwaReady: "হোম স্ক্রিনে অ্যাপ হিসেবে ইনস্টল করতে নিচের বাটনে ট্যাপ করুন।",
+        pwaManual: "অ্যান্ড্রয়েড ক্রোম ব্রাউজারে ইনস্টল করতে: ডানদিকের ⋮ মেনুতে ট্যাপ করে 'Install app' বা 'Add to Home screen' বেছে নিন।",
+        pwaInstalled: "অ্যাপ হিসেবে ইনস্টল করা অবস্থায় চলছে!",
+        installBtn: "অ্যাপ ইনস্টল করুন",
+        resetTitle: "প্রোটোটাইপ ডেটা রিসেট",
+        resetDesc: "আগের নমুনা কাজ, মুড এবং জরুরি নম্বর ফিরিয়ে আনুন।",
+        resetBtn: "নমুনা ডেটা রিসেট করুন",
+        aboutTitle: "প্ল্যাটফর্ম সম্পর্কে",
+        aboutDesc: "লাইফ কম্প্যানিয়ন এআই v1.0 একটি প্রাথমিক মোবাইল-ফার্স্ট প্রোটোটাইপ। এতে কোনো আসল চিকিৎসা তথ্য সংগ্রহ করা হয় না।"
+      }
+    };
+
+    // =========================================================
+    // 2. SAMPLE STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = 'life_companion_ai_v1';
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function createDefaultState() {
+      const now = new Date();
+      // Create realistic sample period days in the current month (e.g. 5th-9th, or 18 days ago)
+      const sampleBase = new Date(now.getFullYear(), now.getMonth(), Math.max(1, Math.min(10, now.getDate() - 12)));
+      const samplePeriodDays = [];
+      for (let i = 0; i < 5; i++) {
+        const d = new Date(sampleBase);
+        d.setDate(sampleBase.getDate() + i);
+        samplePeriodDays.push(formatDateKey(d));
+      }
+
+      return {
+        lang: 'en',
+        userName: 'Amina',
+        tasks: [
+          { id: 1, title: 'Morning hydration & light stretch', cat: 'health', time: '08:00 AM', done: true },
+          { id: 2, title: 'Review Biology Chapter 4 notes', cat: 'study', time: '11:00 AM', done: false },
+          { id: 3, title: '20-minute evening walk outdoors', cat: 'health', time: '05:30 PM', done: false },
+          { id: 4, title: 'Call family & plan tomorrow', cat: 'personal', time: '08:30 PM', done: false }
+        ],
+        water: {
+          glasses: 4,
+          goal: 8,
+          intervalMin: 60,
+          remindersEnabled: true
+        },
+        moods: [
+          { id: 101, mood: 'calm', note: 'Slept well and started slowly.', date: '2 days ago' },
+          { id: 102, mood: 'great', note: 'Finished study goals on time!', date: 'Yesterday' }
+        ],
+        selectedMoodToday: 'calm',
+        cycle: {
+          cycleLength: 28,
+          periodLength: 5,
+          periodDays: samplePeriodDays,
+          symptoms: ['Mild Cramps']
+        },
+        sosContacts: [
+          { id: 201, name: 'Mom (Sample)', rel: 'Parent', phone: '+880 1700-000001' },
+          { id: 202, name: 'Nadia (Sample)', rel: 'Trusted Friend', phone: '+880 1700-000002' }
+        ],
+        studyTasks: [
+          { id: 301, title: 'Biology: Cell Structure & Organelles', done: true },
+          { id: 302, title: 'English: Persuasive Essay Outline', done: false },
+          { id: 303, title: 'Mathematics: Practice Problems (Set B)', done: false }
+        ],
+        chatMessages: [
+          {
+            role: 'ai',
+            textEn: "Hello! I'm your AI Wellness Companion (Prototype). Ask me about sleep, hydration, stress, nutrition, or gentle daily habits.",
+            textBn: "হ্যালো! আমি আপনার এআই স্বাস্থ্য সহায়ক (প্রোটোটাইপ)। ঘুম, পানি, মানসিক চাপ বা দৈনন্দিন সুস্থতার অভ্যাস নিয়ে আমাকে প্রশ্ন করতে পারেন।"
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return { ...createDefaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeScreen = 'home';
+    let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let selectedTempMood = state.selectedMoodToday || 'calm';
+    let studyAiOutput = '';
+
+    // Breathing timer state
+    let breathTimer = null;
+    let breathStep = 0;
+
+    // Pomodoro timer state
+    let pomoDuration = 25 * 60;
+    let pomoRemaining = 25 * 60;
+    let pomoRunning = false;
+    let pomoInterval = null;
+    let pomoModeKey = 'focus25';
+
+    // PWA install prompt
+    let deferredInstallPrompt = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function t(key) {
+      return (T[state.lang] && T[state.lang][key]) || T.en[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // =========================================================
+    // 3. SVG ICONS
+    // =========================================================
+    const ICONS = {
+      logo: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>`,
+      back: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>`,
+      gear: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      home: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+      ai: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>`,
+      wellness: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>`,
+      planner: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>`,
+      more: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`
+    };
+
+    // =========================================================
+    // 4. NAVIGATION & SHELL RENDERING
+    // =========================================================
+    function goTo(screen) {
+      if (breathTimer && screen !== 'wellness') stopBreathing(true);
+      activeScreen = screen;
+      closeMoreSheet();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'bn' : 'en';
+      document.documentElement.lang = state.lang;
+      saveState();
+      render();
+      showToast(state.lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English');
+    }
+
+    function renderHeader() {
+      const titles = {
+        home: t('appName'),
+        health: t('screenHealth'),
+        wellness: t('screenWellness'),
+        planner: t('screenPlanner'),
+        womens: t('screenWomens'),
+        sos: t('screenSos'),
+        study: t('screenStudy'),
+        settings: t('screenSettings')
+      };
+
+      const isSubScreen = ['womens', 'sos', 'study', 'settings'].includes(activeScreen);
+
+      document.getElementById('app-header').innerHTML = `
+        <div class="header-left">
+          ${isSubScreen
+            ? `<button class="icon-btn" onclick="goTo('home')" aria-label="Back">${ICONS.back}</button>`
+            : `<div class="brand-mark">${ICONS.logo}</div>`
+          }
+          <div class="header-title-wrap">
+            <div class="header-title">${titles[activeScreen]}</div>
+            <div class="header-sub">${t('protoTag')}</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="lang-pill" onclick="toggleLanguage()">${state.lang === 'en' ? 'বাংলা' : 'EN'}</button>
+          <button class="sos-header-pill" onclick="goTo('sos')">SOS</button>
+          <button class="icon-btn" onclick="goTo('settings')" aria-label="Settings">${ICONS.gear}</button>
+        </div>
+      `;
+    }
+
+    function renderBottomNav() {
+      const isMoreActive = ['womens', 'sos', 'study', 'settings'].includes(activeScreen);
+      document.getElementById('bottom-nav').innerHTML = `
+        <button class="nav-item ${activeScreen === 'home' ? 'active' : ''}" onclick="goTo('home')">
+          <span class="nav-icon-pill">${ICONS.home}</span>
+          <span>${t('navHome')}</span>
+        </button>
+        <button class="nav-item ${activeScreen === 'health' ? 'active' : ''}" onclick="goTo('health')">
+          <span class="nav-icon-pill">${ICONS.ai}</span>
+          <span>${t('navHealth')}</span>
+        </button>
+        <button class="nav-item ${activeScreen === 'wellness' ? 'active' : ''}" onclick="goTo('wellness')">
+          <span class="nav-icon-pill">${ICONS.wellness}</span>
+          <span>${t('navWellness')}</span>
+        </button>
+        <button class="nav-item ${activeScreen === 'planner' ? 'active' : ''}" onclick="goTo('planner')">
+          <span class="nav-icon-pill">${ICONS.planner}</span>
+          <span>${t('navPlanner')}</span>
+        </button>
+        <button class="nav-item ${isMoreActive ? 'active' : ''}" onclick="openMoreSheet()">
+          <span class="nav-icon-pill">${ICONS.more}</span>
+          <span>${t('navMore')}</span>
+        </button>
+      `;
+    }
+
+    function openMoreSheet() {
+      const sheet = document.getElementById('more-sheet');
+      sheet.innerHTML = `
+        <div class="sheet-handle"></div>
+        <div class="between" style="margin-bottom: 14px;">
+          <strong style="font-size: 16px;">${t('allModules')}</strong>
+          <button class="btn btn-sm btn-outline" onclick="closeMoreSheet()">✕</button>
+        </div>
+        <div class="modules-grid">
+          <button class="module-tile tile-rose" onclick="goTo('womens')">
+            <div class="module-icon">🌸</div>
+            <div>
+              <div class="module-name">${t('screenWomens')}</div>
+              <div class="module-desc">${t('descWomens')}</div>
+            </div>
+          </button>
+          <button class="module-tile tile-rose" onclick="goTo('sos')">
+            <div class="module-icon">🆘</div>
+            <div>
+              <div class="module-name">${t('screenSos')}</div>
+              <div class="module-desc">${t('descSos')}</div>
+            </div>
+          </button>
+          <button class="module-tile tile-amber" onclick="goTo('study')">
+            <div class="module-icon">📚</div>
+            <div>
+              <div class="module-name">${t('screenStudy')}</div>
+              <div class="module-desc">${t('descStudy')}</div>
+            </div>
+          </button>
+          <button class="module-tile tile-lav" onclick="goTo('settings')">
+            <div class="module-icon">⚙️</div>
+            <div>
+              <div class="module-name">${t('screenSettings')}</div>
+              <div class="module-desc">${t('descSettings')}</div>
+            </div>
+          </button>
+        </div>
+      `;
+      document.getElementById('more-backdrop').classList.add('open');
+    }
+
+    function closeMoreSheet(e) {
+      if (!e || e.target === document.getElementById('more-backdrop')) {
+        document.getElementById('more-backdrop').classList.remove('open');
+      }
+    }
+
+    // =========================================================
+    // 5. SCREEN 1: HOME DASHBOARD
+    // =========================================================
+    function renderHome() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? t('helloMorning') : hr < 17 ? t('helloAfternoon') : t('helloEvening');
+      const doneCount = state.tasks.filter(x => x.done).length;
+      const totalTasks = state.tasks.length;
+      const moodEmoji = { great: '😊', calm: '😌', tired: '😴', anxious: '😟', sad: '😔' }[state.selectedMoodToday] || '😌';
+      const moodName = t('moods')[state.selectedMoodToday] || t('moods').calm;
+
+      return `
+        <div class="hero-card">
+          <div class="hero-badge">✨ ${t('appName')}</div>
+          <h1 class="hero-greeting">${greet}, ${escapeHtml(state.userName)}</h1>
+          <p class="hero-sub">${t('heroSub')}</p>
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">${doneCount}/${totalTasks}</div>
+              <div class="hero-stat-lbl">${t('tasksLabel')}</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">${state.water.glasses}/${state.water.goal} 💧</div>
+              <div class="hero-stat-lbl">${t('waterLabel')}</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">${moodEmoji}</div>
+              <div class="hero-stat-lbl">${moodName}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-teal">
+          <div class="between">
+            <div>
+              <div style="font-size:13px;font-weight:800;color:var(--teal);margin-bottom:4px;">💧 ${t('dailyTipTitle')}</div>
+              <div style="font-size:12.5px;color:var(--text-soft);line-height:1.45;">${t('dailyTipText')}</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-teal btn-sm" onclick="addWaterGlass()">${t('quickWaterBtn')} (${state.water.glasses}/${state.water.goal})</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">${t('allModules')}</h2>
+          <button class="section-link" onclick="openMoreSheet()">${t('openMore')} →</button>
+        </div>
+
+        <div class="modules-grid">
+          <button class="module-tile tile-lav" onclick="goTo('health')">
+            <div class="module-icon">🩺</div>
+            <div>
+              <div class="module-name">${t('screenHealth')}</div>
+              <div class="module-desc">${t('descHealth')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-teal" onclick="goTo('wellness')">
+            <div class="module-icon">🌿</div>
+            <div>
+              <div class="module-name">${t('screenWellness')}</div>
+              <div class="module-desc">${t('descWellness')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-lav" onclick="goTo('planner')">
+            <div class="module-icon">✅</div>
+            <div>
+              <div class="module-name">${t('screenPlanner')}</div>
+              <div class="module-desc">${t('descPlanner')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-rose" onclick="goTo('womens')">
+            <div class="module-icon">🌸</div>
+            <div>
+              <div class="module-name">${t('screenWomens')}</div>
+              <div class="module-desc">${t('descWomens')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-rose" onclick="goTo('sos')">
+            <div class="module-icon">🆘</div>
+            <div>
+              <div class="module-name">${t('screenSos')}</div>
+              <div class="module-desc">${t('descSos')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-amber" onclick="goTo('study')">
+            <div class="module-icon">📚</div>
+            <div>
+              <div class="module-name">${t('screenStudy')}</div>
+              <div class="module-desc">${t('descStudy')}</div>
+            </div>
+          </button>
+
+          <button class="module-tile tile-teal" style="grid-column: span 2;" onclick="goTo('settings')">
+            <div class="row" style="gap:12px;">
+              <div class="module-icon">🌐</div>
+              <div>
+                <div class="module-name">${t('screenSettings')}</div>
+                <div class="module-desc">${t('descSettings')}</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. SCREEN 2: AI HEALTH ASSISTANT
+    // =========================================================
+    function renderHealth() {
+      const msgsHtml = state.chatMessages.map(m => {
+        const text = m.role === 'ai' && m.textEn ? (state.lang === 'bn' ? m.textBn : m.textEn) : m.text;
+        return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">${escapeHtml(text)}</div>`;
+      }).join('');
+
+      const promptsHtml = t('quickPrompts').map(p =>
+        `<button class="chip" onclick="sendHealthPrompt('${escapeHtml(p)}')">${escapeHtml(p)}</button>`
+      ).join('');
+
+      return `
+        <div class="notice-banner notice-info">
+          <span>ℹ️</span>
+          <span>${t('healthDisclaimer')}</span>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:10px;">
+            <strong style="font-size:14px;">🤖 ${t('screenHealth')}</strong>
+            <button class="btn btn-sm btn-outline" onclick="clearHealthChat()">${t('clearChat')}</button>
+          </div>
+
+          <div class="chat-box" id="health-chat-box">${msgsHtml}</div>
+
+          <div class="chip-wrap" style="margin: 10px 0 12px;">${promptsHtml}</div>
+
+          <form class="row" onsubmit="handleHealthSubmit(event)">
+            <input class="input" id="health-input" type="text" placeholder="${t('askPlaceholder')}" />
+            <button class="btn btn-primary" type="submit">${t('send')}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function generateAiHealthReply(query) {
+      const q = query.toLowerCase();
+      const bn = state.lang === 'bn';
+
+      if (q.includes('sleep') || q.includes('ঘুম')) {
+        return bn
+          ? "ভালো ঘুমের জন্য ৩টি সহজ অভ্যাস:\n১. ঘুমের ৩০ মিনিট আগে ফোন ও উজ্জ্বল স্ক্রিন বন্ধ রাখুন।\n২. ঘর ঠান্ডা ও অন্ধকার রাখুন।\n৩. প্রতিদিন একই সময়ে ঘুমাতে যাওয়ার চেষ্টা করুন।\n(সমস্যা দীর্ঘস্থায়ী হলে চিকিৎসকের পরামর্শ নিন।)"
+          : "3 gentle habits for better sleep:\n1. Dim screens 30 minutes before bed.\n2. Keep your room cool, quiet, and dark.\n3. Aim for a consistent sleep and wake schedule.\n(Consult a doctor if sleep issues persist.)";
+      }
+      if (q.includes('headache') || q.includes('মাথাব্যথা')) {
+        return bn
+          ? "হালকা মাথাব্যথা কমাতে:\n• এক গ্লাস পানি পান করুন (পানিশূন্যতায় মাথাব্যথা হতে পারে)।\n• স্ক্রিন থেকে ১৫ মিনিট বিরতি নিয়ে চোখ বন্ধ করে বিশ্রাম নিন।\n• তীব্র বা ঘন ঘন মাথাব্যথা হলে অবশ্যই ডাক্তার দেখান।"
+          : "For mild tension or screen headaches:\n• Drink a full glass of water slowly.\n• Rest your eyes away from screens for 15 minutes.\n• Seek medical care if pain is severe, sudden, or persistent.";
+      }
+      if (q.includes('stress') || q.includes('চাপ') || q.includes('anxious')) {
+        return bn
+          ? "মানসিক চাপ কমাতে:\n• মনোস্বাস্থ্য স্ক্রিনের '১ মিনিটের শ্বাস-ব্যায়াম' ব্যবহার করে দেখুন।\n• ৫ মিনিট হাঁটুন এবং কাঁধ শিথিল রাখুন।\n• প্রয়োজনে কাছের কারো সাথে কথা বলুন।"
+          : "To ease stress right now:\n• Try the 1-Minute Calm Breathing tool on the Wellness screen.\n• Unclench your jaw, drop your shoulders, and drink water.\n• Reach out to a trusted friend or counselor if overwhelmed.";
+      }
+      if (q.includes('energy') || q.includes('food') || q.includes('diet') || q.includes('শক্তি') || q.includes('খাবার')) {
+        return bn
+          ? "সুস্থ শক্তির জন্য পরামর্শ:\n• সুষম খাবারে শাকসবজি, প্রোটিন (ডাল/ডিম/মাছ) ও পর্যাপ্ত পানি রাখুন।\n• অতিরিক্ত চিনিযুক্ত পানীয় কমিয়ে ফল ও বাদাম বেছে নিন।"
+          : "For steady natural energy:\n• Pair whole grains with protein (eggs, lentils, fish, or yogurt) and fresh vegetables.\n• Stay hydrated throughout the day rather than relying only on caffeine.";
+      }
+      return bn
+        ? `"${query}" সম্পর্কে সাধারণ সুস্থতা পরামর্শ:\n• পর্যাপ্ত পানি পান, সুষম খাদ্য ও নিয়মিত বিশ্রাম শরীর ভালো রাখে।\n• মনে রাখবেন, এটি কেবল প্রোটোটাইপ তথ্য—সঠিক স্বাস্থ্য পরামর্শের জন্য রেজিস্টার্ড চিকিৎসকের সাথে কথা বলুন।`
+        : `General wellness note on "${query}":\n• Focus on steady hydration, balanced meals, movement, and rest.\n• Remember: this prototype offers general guidance only—please consult a qualified healthcare professional for medical concerns.`;
+    }
+
+    function sendHealthPrompt(text) {
+      state.chatMessages.push({ role: 'user', text });
+      state.chatMessages.push({ role: 'ai', text: generateAiHealthReply(text) });
+      saveState();
+      render();
+      const box = document.getElementById('health-chat-box');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function handleHealthSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('health-input');
+      const val = input.value.trim();
+      if (!val) return;
+      sendHealthPrompt(val);
+    }
+
+    function clearHealthChat() {
+      state.chatMessages = [createDefaultState().chatMessages[0]];
+      saveState();
+      render();
+    }
+
+    // =========================================================
+    // 7. SCREEN 3: MENTAL WELLNESS & MOOD TRACKER
+    // =========================================================
+    function renderWellness() {
+      const moodDefs = [
+        { key: 'great', emoji: '😊' },
+        { key: 'calm', emoji: '😌' },
+        { key: 'tired', emoji: '😴' },
+        { key: 'anxious', emoji: '😟' },
+        { key: 'sad', emoji: '😔' }
+      ];
+
+      const moodBtns = moodDefs.map(m => `
+        <button class="mood-btn ${selectedTempMood === m.key ? 'selected' : ''}" onclick="selectMoodOption('${m.key}')">
+          <span class="mood-emoji">${m.emoji}</span>
+          <span class="mood-lbl">${t('moods')[m.key]}</span>
+        </button>
+      `).join('');
+
+      const historyHtml = state.moods.slice(0, 6).map(entry => {
+        const def = moodDefs.find(d => d.key === entry.mood) || moodDefs[1];
+        return `
+          <div class="task-item">
+            <div style="font-size:24px;">${def.emoji}</div>
+            <div class="task-body">
+              <div class="task-title">${t('moods')[entry.mood] || entry.mood} <span style="font-weight:500;color:var(--text-muted);font-size:11.5px;">• ${escapeHtml(entry.date)}</span></div>
+              ${entry.note ? `<div class="task-meta">${escapeHtml(entry.note)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card card-lavender">
+          <strong style="font-size:15px;">${t('howFeeling')}</strong>
+          <div class="mood-grid">${moodBtns}</div>
+          <div class="row" style="margin-top:8px;">
+            <input class="input" id="mood-note-input" type="text" placeholder="${t('moodNotePh')}" />
+            <button class="btn btn-primary" onclick="saveMoodEntry()">${t('saveMood')}</button>
+          </div>
+        </div>
+
+        <div class="card card-teal">
+          <strong style="font-size:15px;">🌬️ ${t('breathingTitle')}</strong>
+          <p style="font-size:12.5px;color:var(--text-soft);margin:4px 0 8px;">${t('breathingSub')}</p>
+          <div class="breath-stage">
+            <div class="breath-orb" id="breath-orb">${t('breathReady')}</div>
+            <div class="row">
+              <button class="btn btn-teal btn-sm" onclick="startBreathing()">${t('startBreath')}</button>
+              <button class="btn btn-outline btn-sm" onclick="stopBreathing()">${t('stopBreath')}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">${t('moodHistory')}</h2>
+        </div>
+        ${historyHtml}
+      `;
+    }
+
+    function selectMoodOption(key) {
+      selectedTempMood = key;
+      render();
+    }
+
+    function saveMoodEntry() {
+      const noteEl = document.getElementById('mood-note-input');
+      const note = noteEl ? noteEl.value.trim() : '';
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.selectedMoodToday = selectedTempMood;
+      state.moods.unshift({
+        id: Date.now(),
+        mood: selectedTempMood,
+        note,
+        date: nowTime
+      });
+      saveState();
+      render();
+      showToast(state.lang === 'bn' ? 'মুড সংরক্ষিত হয়েছে!' : 'Mood logged!');
+    }
+
+    function startBreathing() {
+      stopBreathing(true);
+      const orb = document.getElementById('breath-orb');
+      if (!orb) return;
+      const steps = [
+        { cls: 'inhale', label: t('breathInhale') },
+        { cls: 'hold', label: t('breathHold') },
+        { cls: 'exhale', label: t('breathExhale') }
+      ];
+      breathStep = 0;
+      const runStep = () => {
+        const currentOrb = document.getElementById('breath-orb');
+        if (!currentOrb) return stopBreathing(true);
+        const s = steps[breathStep % 3];
+        currentOrb.className = `breath-orb ${s.cls}`;
+        currentOrb.textContent = s.label;
+        breathStep++;
+      };
+      runStep();
+      breathTimer = setInterval(runStep, 4000);
+    }
+
+    function stopBreathing(silent) {
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+      }
+      const orb = document.getElementById('breath-orb');
+      if (orb && !silent) {
+        orb.className = 'breath-orb';
+        orb.textContent = t('breathReady');
+      }
+    }
+
+    // =========================================================
+    // 8. SCREEN 4: PERSONAL DAILY PLANNER
+    // =========================================================
+    function renderPlanner() {
+      const doneCount = state.tasks.filter(x => x.done).length;
+      const pct = state.tasks.length ? Math.round((doneCount / state.tasks.length) * 100) : 0;
+
+      const catLabels = {
+        health: t('catHealth'),
+        study: t('catStudy'),
+        personal: t('catPersonal')
+      };
+
+      const tasksHtml = state.tasks.map(task => `
+        <div class="task-item">
+          <button class="task-check ${task.done ? 'done' : ''}" onclick="toggleTask(${task.id})" aria-label="Toggle task">
+            ${task.done ? '✓' : ''}
+          </button>
+          <div class="task-body">
+            <div class="task-title ${task.done ? 'done' : ''}">${escapeHtml(task.title)}</div>
+            <div class="task-meta">${catLabels[task.cat] || task.cat} • ${escapeHtml(task.time)}</div>
+          </div>
+          <button class="del-btn" onclick="deleteTask(${task.id})" aria-label="Delete">✕</button>
+        </div>
+      `).join('');
+
+      const cupsHtml = Array.from({ length: state.water.goal }, (_, idx) => `
+        <button class="water-cup ${idx < state.water.glasses ? 'filled' : ''}" onclick="setWaterGlasses(${idx + 1})" aria-label="Water glass ${idx + 1}">
+          💧
+        </button>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div class="between" style="margin-bottom:8px;">
+            <strong style="font-size:14.5px;">✅ ${t('todayTasks')}</strong>
+            <span style="font-size:12.5px;font-weight:800;color:var(--lavender);">${doneCount}/${state.tasks.length} (${pct}%)</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:14px;">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+
+          <form onsubmit="addTask(event)" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+            <input class="input" id="new-task-title" type="text" placeholder="${t('addTaskPh')}" />
+            <div class="row">
+              <select class="select" id="new-task-cat">
+                <option value="health">${t('catHealth')}</option>
+                <option value="study">${t('catStudy')}</option>
+                <option value="personal">${t('catPersonal')}</option>
+              </select>
+              <button class="btn btn-primary" type="submit" style="white-space:nowrap;">${t('addTaskBtn')}</button>
+            </div>
+          </form>
+
+          ${tasksHtml}
+        </div>
+
+        <div class="card card-teal">
+          <div class="between">
+            <strong style="font-size:14.5px;">💧 ${t('waterTrackerTitle')}</strong>
+            <span style="font-weight:800;color:var(--teal);">${state.water.glasses}/${state.water.goal}</span>
+          </div>
+
+          <div class="water-cups">${cupsHtml}</div>
+
+          <div class="between" style="margin-top:10px;">
+            <span style="font-size:13px;font-weight:600;">${t('waterGoalLbl')}</span>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-sm btn-outline" onclick="changeWaterGoal(-1)">-</button>
+              <strong style="min-width:22px;text-align:center;">${state.water.goal}</strong>
+              <button class="btn btn-sm btn-outline" onclick="changeWaterGoal(1)">+</button>
+            </div>
+          </div>
+
+          <div class="between" style="margin-top:10px;">
+            <span style="font-size:13px;font-weight:600;">${t('reminderEvery')}</span>
+            <select class="select" style="width:auto;padding:7px 10px;font-size:12.5px;" onchange="changeWaterInterval(this.value)">
+              <option value="30" ${state.water.intervalMin == 30 ? 'selected' : ''}>${t('min30')}</option>
+              <option value="60" ${state.water.intervalMin == 60 ? 'selected' : ''}>${t('hr1')}</option>
+              <option value="120" ${state.water.intervalMin == 120 ? 'selected' : ''}>${t('hr2')}</option>
+            </select>
+          </div>
+
+          <div class="between" style="margin-top:12px;">
+            <span style="font-size:13px;font-weight:600;">${t('enableReminders')}</span>
+            <label class="switch">
+              <input type="checkbox" ${state.water.remindersEnabled ? 'checked' : ''} onchange="toggleWaterReminders(this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="btn btn-soft-teal btn-sm btn-full" style="margin-top:12px;" onclick="triggerTestWaterReminder()">
+            🔔 ${t('testReminder')}
+          </button>
+        </div>
+      `;
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('new-task-title');
+      const catEl = document.getElementById('new-task-cat');
+      const title = titleEl.value.trim();
+      if (!title) return;
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.tasks.unshift({ id: Date.now(), title, cat: catEl.value, time: timeStr, done: false });
+      saveState();
+      render();
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find(x => x.id === id);
+      if (task) task.done = !task.done;
+      saveState();
+      render();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function addWaterGlass() {
+      if (state.water.glasses < state.water.goal) state.water.glasses++;
+      else state.water.glasses = state.water.goal;
+      saveState();
+      render();
+      showToast(`💧 ${state.water.glasses}/${state.water.goal}`);
+    }
+
+    function setWaterGlasses(n) {
+      state.water.glasses = state.water.glasses === n ? n - 1 : n;
+      saveState();
+      render();
+    }
+
+    function changeWaterGoal(delta) {
+      state.water.goal = Math.max(4, Math.min(12, state.water.goal + delta));
+      if (state.water.glasses > state.water.goal) state.water.glasses = state.water.goal;
+      saveState();
+      render();
+    }
+
+    function changeWaterInterval(val) {
+      state.water.intervalMin = Number(val);
+      saveState();
+      showToast(state.lang === 'bn' ? 'রিমাইন্ডার সময় আপডেট হয়েছে' : 'Reminder interval updated');
+    }
+
+    function toggleWaterReminders(checked) {
+      state.water.remindersEnabled = checked;
+      saveState();
+    }
+
+    function triggerTestWaterReminder() {
+      const msg = state.lang === 'bn'
+        ? '💧 পানি পান করার সময়! এক গ্লাস পানি পান করুন।'
+        : '💧 Hydration Reminder: Time to drink a glass of water!';
+      showToast(msg);
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      } else if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(t('appName'), { body: msg });
+      }
+    }
+
+    // =========================================================
+    // 9. SCREEN 5: WOMEN'S HEALTH & PERIOD TRACKER
+    // =========================================================
+    function getCyclePredictions() {
+      const logged = [...state.cycle.periodDays].sort();
+      if (!logged.length) return { predictedSet: new Set(), fertileSet: new Set(), nextStartText: '—' };
+
+      // Find start of latest logged period cluster
+      let latestStart = logged[logged.length - 1];
+      for (let i = logged.length - 1; i > 0; i--) {
+        const curr = new Date(logged[i] + 'T00:00:00');
+        const prev = new Date(logged[i - 1] + 'T00:00:00');
+        const diff = (curr - prev) / 86400000;
+        if (diff <= 2) latestStart = logged[i - 1];
+        else break;
+      }
+
+      const startDate = new Date(latestStart + 'T00:00:00');
+      const nextStart = new Date(startDate);
+      nextStart.setDate(startDate.getDate() + state.cycle.cycleLength);
+
+      const predictedSet = new Set();
+      for (let i = 0; i < state.cycle.periodLength; i++) {
+        const d = new Date(nextStart);
+        d.setDate(nextStart.getDate() + i);
+        predictedSet.add(formatDateKey(d));
+      }
+
+      // Estimated fertile window (~cycle days 11 to 16)
+      const fertileSet = new Set();
+      for (let i = 10; i <= 15; i++) {
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + i);
+        fertileSet.add(formatDateKey(d));
+      }
+
+      const monthName = t('months')[nextStart.getMonth()];
+      const nextStartText = `${monthName} ${nextStart.getDate()}, ${nextStart.getFullYear()}`;
+      return { predictedSet, fertileSet, nextStartText };
+    }
+
+    function renderWomens() {
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const firstDayIdx = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      const loggedSet = new Set(state.cycle.periodDays);
+      const { predictedSet, fertileSet, nextStartText } = getCyclePredictions();
+
+      let cells = t('weekdays').map(w => `<div class="cal-dow">${w}</div>`).join('');
+      for (let i = 0; i < firstDayIdx; i++) {
+        cells += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        let cls = 'cal-day';
+        if (dateKey === todayKey) cls += ' today';
+        if (loggedSet.has(dateKey)) cls += ' period';
+        else if (predictedSet.has(dateKey)) cls += ' predicted';
+        else if (fertileSet.has(dateKey)) cls += ' fertile';
+
+        cells += `<button class="${cls}" onclick="togglePeriodDay('${dateKey}')">${d}</button>`;
+      }
+
+      const symHtml = t('symptomsList').map((sym, idx) => {
+        const key = T.en.symptomsList[idx];
+        const active = state.cycle.symptoms.includes(key);
+        return `<button class="chip ${active ? 'active-rose' : ''}" onclick="toggleSymptom('${escapeHtml(key)}')">${escapeHtml(sym)}</button>`;
+      }).join('');
+
+      return `
+        <div class="notice-banner notice-warn">
+          <span>🌸</span>
+          <span>${t('womensPrivacy')}</span>
+        </div>
+
+        <div class="card card-lavender">
+          <div class="between">
+            <div>
+              <div style="font-size:11.5px;color:var(--text-soft);font-weight:700;">${t('nextPeriodLbl')}</div>
+              <div style="font-size:17px;font-weight:800;color:var(--lavender);margin-top:2px;">${nextStartText}</div>
+            </div>
+            <span style="font-size:26px;">🗓️</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:12px;">
+            <button class="btn btn-sm btn-outline" onclick="shiftCalMonth(-1)">‹</button>
+            <strong style="font-size:14.5px;">${t('months')[month]} ${year}</strong>
+            <button class="btn btn-sm btn-outline" onclick="shiftCalMonth(1)">›</button>
+          </div>
+
+          <div class="cal-grid">${cells}</div>
+
+          <p style="font-size:11.5px;color:var(--text-muted);margin:10px 0 0;">${t('tapDayHint')}</p>
+
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#FDA4AF;"></span>${t('legendPeriod')}</div>
+            <div class="legend-item"><span class="dot" style="background:#8B5CF6;"></span>${t('legendPredicted')}</div>
+            <div class="legend-item"><span class="dot" style="background:#14B8A6;"></span>${t('legendFertile')}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:10px;">
+            <span style="font-size:13px;font-weight:700;">${t('cycleLenLbl')}</span>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-sm btn-outline" onclick="adjustCycle('cycleLength', -1)">-</button>
+              <strong style="min-width:26px;text-align:center;">${state.cycle.cycleLength}</strong>
+              <button class="btn btn-sm btn-outline" onclick="adjustCycle('cycleLength', 1)">+</button>
+            </div>
+          </div>
+          <div class="between">
+            <span style="font-size:13px;font-weight:700;">${t('periodLenLbl')}</span>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-sm btn-outline" onclick="adjustCycle('periodLength', -1)">-</button>
+              <strong style="min-width:26px;text-align:center;">${state.cycle.periodLength}</strong>
+              <button class="btn btn-sm btn-outline" onclick="adjustCycle('periodLength', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:13.5px;display:block;margin-bottom:10px;">${t('symptomsTitle')}</strong>
+          <div class="chip-wrap">${symHtml}</div>
+        </div>
+      `;
+    }
+
+    function shiftCalMonth(delta) {
+      calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + delta, 1);
+      render();
+    }
+
+    function togglePeriodDay(dateKey) {
+      const idx = state.cycle.periodDays.indexOf(dateKey);
+      if (idx >= 0) state.cycle.periodDays.splice(idx, 1);
+      else state.cycle.periodDays.push(dateKey);
+      saveState();
+      render();
+    }
+
+    function adjustCycle(field, delta) {
+      if (field === 'cycleLength') {
+        state.cycle.cycleLength = Math.max(21, Math.min(38, state.cycle.cycleLength + delta));
+      } else {
+        state.cycle.periodLength = Math.max(2, Math.min(10, state.cycle.periodLength + delta));
+      }
+      saveState();
+      render();
+    }
+
+    function toggleSymptom(key) {
+      const idx = state.cycle.symptoms.indexOf(key);
+      if (idx >= 0) state.cycle.symptoms.splice(idx, 1);
+      else state.cycle.symptoms.push(key);
+      saveState();
+      render();
+    }
+
+    // =========================================================
+    // 10. SCREEN 6: EMERGENCY SOS & SAFETY (DEMO ONLY)
+    // =========================================================
+    function renderSos() {
+      const contactsHtml = state.sosContacts.map(c => `
+        <div class="task-item">
+          <div style="width:38px;height:38px;border-radius:12px;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-weight:800;">
+            ${escapeHtml(c.name.charAt(0).toUpperCase())}
+          </div>
+          <div class="task-body">
+            <div class="task-title">${escapeHtml(c.name)}</div>
+            <div class="task-meta">${escapeHtml(c.rel)} • ${escapeHtml(c.phone)}</div>
+          </div>
+          <button class="del-btn" onclick="deleteContact(${c.id})" aria-label="Delete contact">✕</button>
+        </div>
+      `).join('');
+
+      return `
+        <div class="notice-banner notice-warn">
+          <span>⚠️</span>
+          <span><strong>${t('sosDisclaimer')}</strong></span>
+        </div>
+
+        <div class="card">
+          <div class="sos-circle-wrap">
+            <button class="sos-big-btn" onclick="triggerDemoSos()">
+              <span>${t('sosBtnTitle')}</span>
+              <span class="sos-big-sub">${t('sosBtnSub')}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card card-lavender">
+          <strong style="font-size:13px;display:block;margin-bottom:6px;">📩 ${t('sosPreviewTitle')}</strong>
+          <div style="font-size:12.5px;color:var(--text-soft);line-height:1.45;">${t('sosPreviewMsg')}</div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14.5px;display:block;margin-bottom:10px;">👥 ${t('sosContactsTitle')}</strong>
+          ${contactsHtml}
+
+          <form onsubmit="addSosContact(event)" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+            <input class="input" id="sos-name" type="text" placeholder="${t('contactNamePh')}" required />
+            <div class="row">
+              <input class="input" id="sos-rel" type="text" placeholder="${t('contactRelPh')}" required />
+              <input class="input" id="sos-phone" type="tel" placeholder="${t('contactPhonePh')}" required />
+            </div>
+            <button class="btn btn-danger btn-full" type="submit">${t('addContactBtn')}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function addSosContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('sos-name').value.trim();
+      const rel = document.getElementById('sos-rel').value.trim();
+      const phone = document.getElementById('sos-phone').value.trim();
+      if (!name || !phone) return;
+      state.sosContacts.push({ id: Date.now(), name, rel, phone });
+      saveState();
+      render();
+      showToast(state.lang === 'bn' ? 'নম্বর যোগ করা হয়েছে' : 'Demo contact saved');
+    }
+
+    function deleteContact(id) {
+      state.sosContacts = state.sosContacts.filter(c => c.id !== id);
+      saveState();
+      render();
+    }
+
+    function triggerDemoSos() {
+      const names = state.sosContacts.map(c => c.name).join(', ') || 'None';
+      document.getElementById('sos-modal').innerHTML = `
+        <div style="font-size:40px;margin-bottom:8px;">🚨</div>
+        <h2 style="margin:0 0 8px;color:var(--rose);font-size:20px;">${t('sosModalTitle')}</h2>
+        <p style="font-size:13px;color:var(--text-soft);line-height:1.5;margin:0 0 12px;">${t('sosModalDesc')}</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px;font-size:12px;text-align:left;margin-bottom:16px;">
+          <div><strong>Contacts Preview:</strong> ${escapeHtml(names)}</div>
+          <div style="margin-top:4px;color:var(--text-muted);">${t('sosPreviewMsg')}</div>
+        </div>
+        <button class="btn btn-danger btn-full" onclick="closeDemoSos()">${t('sosEndBtn')}</button>
+      `;
+      document.getElementById('sos-backdrop').classList.add('open');
+    }
+
+    function closeDemoSos() {
+      document.getElementById('sos-backdrop').classList.remove('open');
+    }
+
+    // =========================================================
+    // 11. SCREEN 7: STUDENT STUDY ASSISTANT
+    // =========================================================
+    function renderStudy() {
+      const mins = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
+      const secs = String(pomoRemaining % 60).padStart(2, '0');
+      const radius = 74;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference * (1 - pomoRemaining / pomoDuration);
+
+      const studyListHtml = state.studyTasks.map(item => `
+        <div class="task-item">
+          <button class="task-check ${item.done ? 'done' : ''}" onclick="toggleStudyTask(${item.id})">${item.done ? '✓' : ''}</button>
+          <div class="task-body">
+            <div class="task-title ${item.done ? 'done' : ''}">${escapeHtml(item.title)}</div>
+          </div>
+          <button class="del-btn" onclick="deleteStudyTask(${item.id})">✕</button>
+        </div>
+      `).join('');
+
+      const studyChips = t('studyChips').map(c =>
+        `<button class="chip" onclick="generateStudyHelper('${escapeHtml(c)}')">${escapeHtml(c)}</button>`
+      ).join('');
+
+      return `
+        <div class="card card-lavender" style="text-align:center;">
+          <strong style="font-size:14.5px;">⏱️ ${t('studyTimerTitle')}</strong>
+          <div class="chip-wrap" style="justify-content:center;margin-top:10px;">
+            <button class="chip ${pomoModeKey === 'focus25' ? 'active' : ''}" onclick="setPomodoro(25, 'focus25')">${t('focus25')}</button>
+            <button class="chip ${pomoModeKey === 'sprint15' ? 'active' : ''}" onclick="setPomodoro(15, 'sprint15')">${t('sprint15')}</button>
+            <button class="chip ${pomoModeKey === 'break5' ? 'active-teal' : ''}" onclick="setPomodoro(5, 'break5')">${t('break5')}</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg width="174" height="174">
+              <circle cx="87" cy="87" r="${radius}" stroke="#E2E8F0" stroke-width="10" fill="none"/>
+              <circle id="pomo-ring" cx="87" cy="87" r="${radius}" stroke="#7C3AED" stroke-width="10" stroke-linecap="round" fill="none"
+                stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" />
+            </svg>
+            <div>
+              <div class="timer-display" id="pomo-time">${mins}:${secs}</div>
+              <div class="timer-mode-lbl">${t(pomoModeKey)}</div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:center;">
+            <button class="btn btn-primary btn-sm" onclick="${pomoRunning ? 'pausePomodoro()' : 'startPomodoro()'}">
+              ${pomoRunning ? t('pause') : t('start')}
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="resetPomodoro()">${t('reset')}</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14.5px;display:block;margin-bottom:10px;">📘 ${t('studyGoalsTitle')}</strong>
+          <form class="row" style="margin-bottom:12px;" onsubmit="addStudyTask(event)">
+            <input class="input" id="study-goal-input" type="text" placeholder="${t('studyGoalPh')}" />
+            <button class="btn btn-teal" type="submit">${t('addTaskBtn')}</button>
+          </form>
+          ${studyListHtml}
+        </div>
+
+        <div class="card card-teal">
+          <strong style="font-size:14.5px;display:block;margin-bottom:8px;">✨ ${t('aiStudyTitle')}</strong>
+          <div class="chip-wrap" style="margin-bottom:10px;">${studyChips}</div>
+          <form class="row" onsubmit="handleStudyHelperSubmit(event)">
+            <input class="input" id="study-topic-input" type="text" placeholder="${t('studyTopicPh')}" />
+            <button class="btn btn-teal btn-sm" type="submit" style="white-space:nowrap;">${t('studyGenBtn')}</button>
+          </form>
+          ${studyAiOutput ? `<div class="msg msg-ai" style="max-width:100%;margin-top:12px;">${escapeHtml(studyAiOutput)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function setPomodoro(minutes, key) {
+      pausePomodoro();
+      pomoModeKey = key;
+      pomoDuration = minutes * 60;
+      pomoRemaining = pomoDuration;
+      render();
+    }
+
+    function startPomodoro() {
+      if (pomoRunning) return;
+      pomoRunning = true;
+      pomoInterval = setInterval(() => {
+        if (pomoRemaining > 0) {
+          pomoRemaining--;
+          const timeEl = document.getElementById('pomo-time');
+          const ringEl = document.getElementById('pomo-ring');
+          if (timeEl && ringEl) {
+            const m = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
+            const s = String(pomoRemaining % 60).padStart(2, '0');
+            timeEl.textContent = `${m}:${s}`;
+            const c = 2 * Math.PI * 74;
+            ringEl.setAttribute('stroke-dashoffset', c * (1 - pomoRemaining / pomoDuration));
+          }
+        } else {
+          pausePomodoro();
+          showToast(state.lang === 'bn' ? 'সেশন সম্পন্ন হয়েছে!' : 'Study session complete!');
+          render();
+        }
+      }, 1000);
+      render();
+    }
+
+    function pausePomodoro() {
+      pomoRunning = false;
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+      }
+      if (activeScreen === 'study') render();
+    }
+
+    function resetPomodoro() {
+      pausePomodoro();
+      pomoRemaining = pomoDuration;
+      render();
+    }
+
+    function addStudyTask(e) {
+      e.preventDefault();
+      const el = document.getElementById('study-goal-input');
+      const title = el.value.trim();
+      if (!title) return;
+      state.studyTasks.unshift({ id: Date.now(), title, done: false });
+      saveState();
+      render();
+    }
+
+    function toggleStudyTask(id) {
+      const item = state.studyTasks.find(x => x.id === id);
+      if (item) item.done = !item.done;
+      saveState();
+      render();
+    }
+
+    function deleteStudyTask(id) {
+      state.studyTasks = state.studyTasks.filter(x => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function handleStudyHelperSubmit(e) {
+      e.preventDefault();
+      const topic = document.getElementById('study-topic-input').value.trim();
+      if (!topic) return;
+      generateStudyHelper(topic);
+    }
+
+    function generateStudyHelper(topic) {
+      const bn = state.lang === 'bn';
+      studyAiOutput = bn
+        ? `📌 "${topic}" স্টাডি গাইড:\n১. মূল ধারণা: প্রথমে অধ্যায়ের সংজ্ঞা ও মূল শব্দগুলো আলাদা করে লিখুন।\n২. সক্রিয় অনুশীলন: বই বন্ধ করে নিজের ভাষায় ৩ লাইনে বুঝিয়ে বলুন।\n৩. রিভিশন: ২৫ মিনিট পড়ার পর ৫ মিনিট বিরতি নিন এবং ২টি প্রশ্ন সমাধান করুন।`
+        : `📌 Study Guide for "${topic}":\n1. Core Concept: Write down the 3 key definitions in your own words.\n2. Active Recall: Close your notes and explain the main idea out loud in 60 seconds.\n3. Practice Check: Do 2 practice questions after a 25-minute focus sprint.`;
+      render();
+    }
+
+    // =========================================================
+    // 12. SCREEN 8: SETTINGS & LANGUAGE SELECTION
+    // =========================================================
+    function renderSettings() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      return `
+        <div class="card card-lavender">
+          <strong style="font-size:15px;">🌐 ${t('languageTitle')}</strong>
+          <p style="font-size:12.5px;color:var(--text-soft);margin:4px 0 12px;">${t('languageSub')}</p>
+          <div class="row">
+            <button class="btn ${state.lang === 'en' ? 'btn-primary' : 'btn-outline'}" style="flex:1;" onclick="setLang('en')">English</button>
+            <button class="btn ${state.lang === 'bn' ? 'btn-primary' : 'btn-outline'}" style="flex:1;" onclick="setLang('bn')">বাংলা</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14.5px;display:block;margin-bottom:8px;">👤 ${t('profileTitle')}</strong>
+          <form class="row" onsubmit="saveUserName(event)">
+            <input class="input" id="profile-name-input" type="text" value="${escapeHtml(state.userName)}" />
+            <button class="btn btn-teal" type="submit">${t('saveName')}</button>
+          </form>
+        </div>
+
+        <div class="card card-teal">
+          <strong style="font-size:14.5px;display:block;margin-bottom:6px;">📲 ${t('pwaTitle')}</strong>
+          ${isStandalone
+            ? `<p style="font-size:13px;color:var(--teal);font-weight:700;margin:0;">✓ ${t('pwaInstalled')}</p>`
+            : deferredInstallPrompt
+              ? `<p style="font-size:12.5px;color:var(--text-soft);margin:0 0 10px;">${t('pwaReady')}</p>
+                 <button class="btn btn-teal btn-full" onclick="installPwa()">${t('installBtn')}</button>`
+              : `<p style="font-size:12.5px;color:var(--text-soft);line-height:1.45;margin:0;">${t('pwaManual')}</p>`
+          }
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14.5px;display:block;margin-bottom:4px;">🔄 ${t('resetTitle')}</strong>
+          <p style="font-size:12.5px;color:var(--text-soft);margin:0 0 12px;">${t('resetDesc')}</p>
+          <button class="btn btn-outline btn-full" onclick="resetPrototypeData()">${t('resetBtn')}</button>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14.5px;display:block;margin-bottom:4px;">💜 ${t('aboutTitle')}</strong>
+          <p style="font-size:12.5px;color:var(--text-soft);line-height:1.5;margin:0;">${t('aboutDesc')}</p>
+        </div>
+      `;
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      saveState();
+      render();
+    }
+
+    function saveUserName(e) {
+      e.preventDefault();
+      const val = document.getElementById('profile-name-input').value.trim();
+      if (!val) return;
+      state.userName = val;
+      saveState();
+      render();
+      showToast(state.lang === 'bn' ? 'নাম সেভ হয়েছে' : 'Name updated');
+    }
+
+    function resetPrototypeData() {
+      const currentLang = state.lang;
+      state = createDefaultState();
+      state.lang = currentLang;
+      saveState();
+      render();
+      showToast(state.lang === 'bn' ? 'নমুনা ডেটা রিসেট হয়েছে' : 'Sample data restored');
+    }
+
+    async function installPwa() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      render();
+    }
+
+    // =========================================================
+    // 13. MAIN RENDER & PWA SERVICE WORKER REGISTRATION
+    // =========================================================
+    function render() {
+      renderHeader();
+      renderBottomNav();
+
+      const main = document.getElementById('main-content');
+      if (activeScreen === 'home') main.innerHTML = renderHome();
+      else if (activeScreen === 'health') main.innerHTML = renderHealth();
+      else if (activeScreen === 'wellness') main.innerHTML = renderWellness();
+      else if (activeScreen === 'planner') main.innerHTML = renderPlanner();
+      else if (activeScreen === 'womens') main.innerHTML = renderWomens();
+      else if (activeScreen === 'sos') main.innerHTML = renderSos();
+      else if (activeScreen === 'study') main.innerHTML = renderStudy();
+      else if (activeScreen === 'settings') main.innerHTML = renderSettings();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (activeScreen === 'settings') render();
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
